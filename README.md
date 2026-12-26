@@ -1,6 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
+  
+<style>
+body {
+    background: linear-gradient(135deg, #f8f5ff, #e9d5ff, #ddd6fe);
+    font-family: 'Segoe UI', sans-serif;
+    color: #1e1b4b;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    color: #4c1d95;
+}
+
+button {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #a78bfa;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #ddd6fe;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+</style>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tech AI Academy</title>
 <style>
