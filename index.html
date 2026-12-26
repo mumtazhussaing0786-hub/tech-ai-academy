@@ -1,94 +1,635 @@
-<!doctype html>
+
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech AI Academy</title>
+
 <style>
-:root{--navy:#14213d;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--line:#dce4ef}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:18px 16px}header h1{margin:0;font-size:23px}header p{margin:6px 0 0;color:#dbeafe}
-main{max-width:1000px;margin:20px auto;padding:0 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px #14213d0a}
-h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 10px;font-size:17px}.muted{color:var(--muted);font-size:14px}
-input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-textarea{min-height:76px}button{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
-button.secondary{background:#475569}button.danger{background:#b91c1c}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.hidden{display:none!important}.notice{padding:10px;border-radius:8px;background:#eff6ff;color:#1e40af;margin:10px 0}.error{background:#fef2f2;color:#991b1b}.item{border:1px solid var(--line);padding:12px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}nav button{background:#e2e8f0;color:#172033}nav button.active{background:var(--blue);color:white}
-a{color:#1d4ed8;overflow-wrap:anywhere}.tag{display:inline-block;padding:4px 8px;background:#e0e7ff;color:#3730a3;border-radius:20px;font-size:12px}
+:root {
+  --purple: #7c3aed;
+  --dark: #24134f;
+  --light: #f3e8ff;
+  --muted: #716987;
+  --line: #e5ddf5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 10% 20%, #e9d5ff, transparent 30%),
+    radial-gradient(circle at 90% 70%, #ddd6fe, transparent 30%),
+    #faf7ff;
+}
+
+header {
+  background: rgba(255,255,255,.96);
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+.logo small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+header a {
+  text-decoration: none;
+  color: var(--dark);
+  margin: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg,#f3e8ff,#ddd6fe);
+  border-radius: 30px;
+  padding: 45px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  min-height: 420px;
+}
+
+.hero h1 {
+  font-size: clamp(34px,5vw,58px);
+  line-height: 1.12;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: var(--purple); }
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.hero-art { width: 100%; }
+
+.sticker {
+  position: absolute;
+  font-size: 35px;
+  opacity: .3;
+  pointer-events: none;
+}
+
+.sticker.one { top: 15px; right: 30px; }
+.sticker.two { bottom: 15px; left: 45%; }
+
+.eyebrow {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: white;
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+button, .btn {
+  display: inline-block;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#7c3aed,#9333ea);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 5px 5px 5px 0;
+  transition: .25s;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #7c3aed35;
+}
+
+button.secondary, .btn.secondary {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+button.danger {
+  background: #b91c1c;
+  color: white;
+}
+
+.section-title {
+  text-align: center;
+  margin: 50px 0 25px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.section-title p { color: var(--muted); }
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 18px;
+}
+
+.course-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 18px;
+  box-shadow: 0 8px 25px #4c1d9508;
+  transition: .3s;
+}
+
+.course-card:hover {
+  transform: translateY(-7px);
+  border-color: #a78bfa;
+  box-shadow: 0 12px 25px #7c3aed20;
+}
+
+.course-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  background: #f3e8ff;
+  border-radius: 15px;
+  font-size: 28px;
+}
+
+.course-card h3 { margin: 15px 0 8px; }
+
+.course-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.course-card a {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.feature {
+  text-align: center;
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+
+.feature span { font-size: 32px; }
+
+.certificate {
+  background: linear-gradient(120deg,#24134f,#6d28d9);
+  color: white;
+  border-radius: 25px;
+  padding: 35px;
+  margin: 35px 0;
+  text-align: center;
+}
+
+.certificate h2 { font-size: 30px; }
+.certificate p { color: #e9d5ff; }
+
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 8px 30px #4c1d9509;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 6px 0 12px;
+  border: 1px solid #d8ccec;
+  border-radius: 10px;
+  background: #fcfaff;
+  font: inherit;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #c4b5fd;
+}
+
+textarea { min-height: 90px; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 14px; }
+
+.notice {
+  padding: 15px;
+  background: #ede9fe;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+.error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.item {
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 14px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+nav button {
+  background: #ede9fe;
+  color: var(--dark);
+}
+
+nav button.active {
+  background: var(--purple);
+  color: white;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #ede9fe;
+  color: #5b21b6;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+a { color: var(--purple); }
+
+footer {
+  background: #24134f;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: 40px;
+}
+
+footer p { color: #d8b4fe; }
+
+@media(max-width:700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 25px;
+  }
+
+  .hero-art { max-height: 300px; }
+  main { padding: 12px; }
+  .panel { padding: 18px; }
+  .course-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+  .course-card { padding: 15px; }
+  header { justify-content: center; }
+  header a { margin: 5px; }
+}
 </style>
 </head>
+
 <body>
-<header><h1>Tech AI Academy</h1><p>Student and Teacher Learning Portal</p></header>
+
+<header>
+  <div class="logo">
+    ◈ Tech AI Academy
+    <small>LEARN • PRACTICE • GROW</small>
+  </div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#programs">Courses</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#portal" id="portalLink">Login</a>
+  </div>
+</header>
+
 <main>
+
+<div id="publicHome">
+
+<section class="hero" id="home">
+
+  <span class="sticker one">✦</span>
+  <span class="sticker two">⚙</span>
+
+  <div>
+    <span class="eyebrow">YOUR FUTURE STARTS HERE</span>
+
+    <h1>Learn Today.<br>
+      <span>Innovate Tomorrow.</span>
+    </h1>
+
+    <p>
+      Build professional digital skills with Tech AI Academy.
+      Explore programming, technology, graphic design
+      and Microsoft Office courses.
+    </p>
+
+    <a class="btn" href="#auth">Enroll Now →</a>
+    <a class="btn secondary" href="#programs">Explore Courses</a>
+  </div>
+
+  <svg class="hero-art" viewBox="0 0 400 340"
+       role="img" aria-label="Female student working on a laptop">
+    <circle cx="205" cy="160" r="140" fill="#c4b5fd"/>
+    <rect x="20" y="45" width="85" height="58" rx="14" fill="white"/>
+    <text x="62" y="82" text-anchor="middle"
+          fill="#7c3aed" font-size="25">&lt;/&gt;</text>
+    <rect x="305" y="65" width="70" height="50" rx="12" fill="white"/>
+    <text x="340" y="98" text-anchor="middle"
+          fill="#7c3aed" font-size="22">AI</text>
+
+    <path d="M145 120 Q130 38 205 35 Q280 35 278 130
+             L290 220 L130 220Z" fill="#30203e"/>
+    <ellipse cx="207" cy="115" rx="49" ry="59" fill="#d9a17e"/>
+    <path d="M158 103 Q143 42 208 47 Q270 50 260 110
+             Q220 92 196 65 Q185 91 158 103" fill="#30203e"/>
+    <circle cx="189" cy="116" r="3" fill="#30203e"/>
+    <circle cx="226" cy="116" r="3" fill="#30203e"/>
+    <path d="M195 139 Q207 149 219 139" fill="none"
+          stroke="#985b56" stroke-width="3" stroke-linecap="round"/>
+    <rect x="190" y="158" width="35" height="35" rx="10" fill="#d9a17e"/>
+    <path d="M115 285 Q115 180 185 178 L230 178
+             Q300 185 300 285Z" fill="#6d28d9"/>
+    <rect x="65" y="280" width="280" height="15" rx="7" fill="#a78bfa"/>
+    <rect x="130" y="205" width="160" height="80" rx="9" fill="#ede9fe"/>
+    <circle cx="210" cy="245" r="13" fill="#a78bfa"/>
+    <path d="M204 245 L209 250 L218 239" fill="none"
+          stroke="white" stroke-width="3"/>
+    <rect x="120" y="280" width="180" height="7" rx="3" fill="#c4b5fd"/>
+    <text x="315" y="175" fill="#7c3aed" font-size="32">✦</text>
+    <text x="65" y="190" fill="white" font-size="35">✧</text>
+  </svg>
+
+</section>
+
+<section id="programs">
+
+  <div class="section-title">
+    <h2>Explore Our Professional Courses</h2>
+    <p>Develop valuable skills for the digital world.</p>
+  </div>
+
+  <div class="course-grid" id="publicCourses"></div>
+
+</section>
+
+<div class="section-title">
+  <h2>Why Tech AI Academy?</h2>
+</div>
+
+<div class="features">
+  <div class="feature">
+    <span>💻</span>
+    <h3>Digital Skills</h3>
+    <p class="muted">Explore modern technology.</p>
+  </div>
+
+  <div class="feature">
+    <span>📚</span>
+    <h3>Structured Learning</h3>
+    <p class="muted">Courses and assignments.</p>
+  </div>
+
+  <div class="feature">
+    <span>📝</span>
+    <h3>Practice Quizzes</h3>
+    <p class="muted">Improve your understanding.</p>
+  </div>
+
+  <div class="feature">
+    <span>🎓</span>
+    <h3>Certification</h3>
+    <p class="muted">Celebrate your achievements.</p>
+  </div>
+</div>
+
+<section class="certificate" id="certificates">
+  <div style="font-size:55px">🎓</div>
+  <h2>Earn Your Professional Certificate</h2>
+  <p>
+    Receive a Tech AI Academy course completion
+    certificate after successfully completing your course.
+  </p>
+  <a class="btn secondary" href="#auth">Start Learning Today</a>
+</section>
+
+</div>
+
+<div id="portal">
+
 <div id="message" class="notice hidden"></div>
+
 <section id="auth" class="panel">
-<h2>Welcome</h2>
-<div class="row">
-<div>
-<h3>Student Registration</h3>
-<input id="regName" placeholder="Full name">
-<input id="regEmail" type="email" placeholder="Email">
-<input id="regPass" type="password" placeholder="Password">
-<button id="registerBtn">Register as Student</button>
-</div>
-<div>
-<h3>Login</h3>
-<input id="loginEmail" type="email" placeholder="Email">
-<input id="loginPass" type="password" placeholder="Password">
-<button id="studentLoginBtn">Student Login</button>
-<button id="teacherLoginBtn" class="secondary">Teacher Login</button>
-<p class="muted">Teacher access requires an approved teachers record in Firestore.</p>
-</div>
-</div>
+
+  <div class="section-title" style="margin-top:0">
+    <h2>Welcome to Tech AI Academy</h2>
+    <p>Begin your learning journey.</p>
+  </div>
+
+  <div class="row">
+
+    <div>
+      <h3>Student Registration</h3>
+      <input id="regName" placeholder="Full name">
+      <input id="regEmail" type="email" placeholder="Email address">
+      <input id="regPass" type="password" placeholder="Password">
+      <button id="registerBtn">Create Student Account</button>
+    </div>
+
+    <div>
+      <h3>Account Login</h3>
+      <input id="loginEmail" type="email" placeholder="Email address">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button id="studentLoginBtn">Student Login</button>
+      <button id="teacherLoginBtn" class="secondary">Teacher Login</button>
+      <p class="muted">Teacher access requires an approved account.</p>
+    </div>
+
+  </div>
+
 </section>
 
 <section id="dashboard" class="hidden">
-<div class="panel">
-<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
-<div><h2 id="welcome">Dashboard</h2><span id="roleTag" class="tag"></span></div>
-<button id="logoutBtn" class="secondary">Log out</button>
+
+  <div class="panel">
+    <h2 id="welcome">Dashboard</h2>
+    <span id="roleTag" class="tag"></span>
+    <button id="logoutBtn" class="secondary">Log out</button>
+  </div>
+
+  <nav id="tabs"></nav>
+
+  <section id="studentHome" class="panel hidden">
+    <h2>Student Learning Dashboard</h2>
+    <p>Explore your courses, complete assignments,
+       attempt quizzes and mark your attendance.</p>
+  </section>
+
+  <section id="coursesTab" class="panel hidden">
+    <h2>Course Management</h2>
+
+    <div id="courseForm" class="row hidden">
+      <div>
+        <input id="courseTitle" placeholder="Course title">
+        <input id="courseDescription" placeholder="Course description">
+      </div>
+      <div>
+        <input id="courseVideo" placeholder="Video URL (optional)">
+        <input id="coursePdf" placeholder="PDF URL (optional)">
+        <button id="addCourseBtn">Add Course</button>
+      </div>
+    </div>
+
+    <div id="coursesList"></div>
+  </section>
+
+  <section id="assignmentsTab" class="panel hidden">
+    <h2>Assignments</h2>
+    <div id="assignmentForm" class="hidden">
+      <input id="assignmentTitle" placeholder="Assignment title">
+      <textarea id="assignmentDescription" placeholder="Instructions"></textarea>
+      <button id="addAssignmentBtn">Create Assignment</button>
+    </div>
+    <div id="assignmentsList"></div>
+  </section>
+
+  <section id="quizzesTab" class="panel hidden">
+    <h2>Practice Quizzes</h2>
+    <div id="quizForm" class="hidden">
+      <input id="quizTitle" placeholder="Quiz title">
+      <textarea id="quizQuestion" placeholder="Question"></textarea>
+      <input id="quizAnswer" placeholder="Correct answer">
+      <button id="addQuizBtn">Create Quiz</button>
+    </div>
+    <div id="quizzesList"></div>
+  </section>
+
+  <section id="attendanceTab" class="panel hidden">
+    <h2>Attendance Management</h2>
+    <div id="attendanceStudent" class="hidden">
+      <button id="markAttendanceBtn">Mark Today's Attendance</button>
+      <div id="myAttendance"></div>
+    </div>
+    <div id="attendanceTeacher" class="hidden">
+      <div id="attendanceList"></div>
+    </div>
+  </section>
+
+  <section id="submissionsTab" class="panel hidden">
+    <h2>Student Submissions and Quiz Results</h2>
+    <div id="submissionsList"></div>
+    <div id="resultsList"></div>
+  </section>
+
+</section>
 </div>
-</div>
-<nav id="tabs"></nav>
-<div id="studentHome" class="panel hidden">
-<h2>Student Home</h2><p>View your courses, assignments and quizzes below. Use test accounts while checking the site.</p>
-</div>
-<section id="coursesTab" class="panel hidden">
-<h2>Course Management</h2>
-<div id="courseForm" class="row hidden">
-<div><input id="courseTitle" placeholder="Course title"><input id="courseDescription" placeholder="Short description"></div>
-<div><input id="courseVideo" placeholder="Video URL (optional)"><input id="coursePdf" placeholder="PDF / resource URL (optional)"><button id="addCourseBtn">Add Course</button></div>
-</div>
-<div id="coursesList"></div>
-</section>
-<section id="assignmentsTab" class="panel hidden">
-<h2>Assignments</h2>
-<div id="assignmentForm" class="hidden">
-<input id="assignmentTitle" placeholder="Assignment title"><textarea id="assignmentDescription" placeholder="Instructions"></textarea><button id="addAssignmentBtn">Create Assignment</button>
-</div><div id="assignmentsList"></div>
-</section>
-<section id="quizzesTab" class="panel hidden">
-<h2>Quizzes</h2>
-<div id="quizForm" class="hidden">
-<input id="quizTitle" placeholder="Quiz title"><textarea id="quizQuestion" placeholder="Question"></textarea>
-<input id="quizAnswer" placeholder="Correct answer (used for simple checking)"><button id="addQuizBtn">Create Quiz</button>
-</div><div id="quizzesList"></div>
-</section>
-<section id="attendanceTab" class="panel hidden">
-<h2>Attendance</h2>
-<div id="attendanceStudent" class="hidden"><button id="markAttendanceBtn">Mark attendance for today</button><div id="myAttendance"></div></div>
-<div id="attendanceTeacher" class="hidden"><div id="attendanceList"></div></div>
-</section>
-<section id="submissionsTab" class="panel hidden">
-<h2>Student Submissions and Quiz Results</h2><div id="submissionsList"></div><div id="resultsList"></div>
-</section>
-</section>
 </main>
+
+<footer>
+  <h2>Tech AI Academy</h2>
+  <p>Learn Today • Innovate Tomorrow</p>
+  <p>© Tech AI Academy. All rights reserved.</p>
+</footer>
+
+<script>
+const programs = [
+  ["🛡️","Cyber Security","Learn digital security fundamentals."],
+  ["🐍","Python","Build programming and problem-solving skills."],
+  ["💻","C++","Explore object-oriented programming."],
+  ["⌨️","C Programming","Learn the fundamentals of coding."],
+  ["☕","Java","Develop essential Java programming skills."],
+  ["🎨","Graphic Designing","Explore creative digital design."],
+  ["📊","MS Office","Develop essential office productivity skills."],
+  ["📝","MS Word","Create professional documents."],
+  ["📽️","MS PowerPoint","Design effective presentations."],
+  ["📈","MS Excel","Learn spreadsheets and data management."],
+  ["📱","Mobile Games & App Development","Explore mobile apps and game creation."]
+];
+
+document.getElementById("publicCourses").innerHTML =
+  programs.map(([icon,title,description]) => `
+    <article class="course-card">
+      <span class="course-icon">${icon}</span>
+      <h3>${title}</h3>
+      <p>${description}</p>
+      <a href="#auth">Enroll Now →</a>
+    </article>
+  `).join("");
+</script>
+
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,addDoc,collection,getDocs,query,where,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore, doc, setDoc, getDoc,
+  addDoc, collection, getDocs, query,
+  where, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAYbdbCQknbXvvtrkpfE-5V8Aw4aXX82Wo",
@@ -98,53 +639,492 @@ const firebaseConfig = {
   messagingSenderId: "548562509163",
   appId: "1:548562509163:web:a7483d5dd27a8a59ddc02e"
 };
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-let currentUser=null, role=null, activeTab="coursesTab";
-const $=id=>document.getElementById(id);
-function say(msg,bad=false){$("message").textContent=msg;$("message").classList.remove("hidden","error");if(bad)$("message").classList.add("error");}
-function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function dateKey(){return new Date().toISOString().slice(0,10);}
-async function getRole(user){
- const t=await getDoc(doc(db,"teachers",user.uid));
- if(t.exists() && t.data().active===true)return {role:"teacher",name:t.data().name||"Teacher"};
- const u=await getDoc(doc(db,"users",user.uid));
- return {role:"student",name:u.exists()?u.data().name||"Student":"Student"};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let role = null;
+
+const $ = id => document.getElementById(id);
+
+function say(msg,bad=false) {
+  $("message").textContent = msg;
+  $("message").classList.remove("hidden","error");
+  if(bad) $("message").classList.add("error");
 }
-function setupTabs(){
- const tabs=role==="teacher"?[
- ["coursesTab","Courses"],["assignmentsTab","Assignments"],["quizzesTab","Quizzes"],["attendanceTab","Attendance"],["submissionsTab","Submissions & Results"]
- ]:[["studentHome","Home"],["coursesTab","Courses"],["assignmentsTab","Assignments"],["quizzesTab","Quizzes"],["attendanceTab","Attendance"]];
- $("tabs").innerHTML=tabs.map(([id,label])=>`<button data-tab="${id}">${label}</button>`).join("");
- $("tabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
- showTab(tabs[0][0]);
+
+function esc(s="") {
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
-function showTab(id){
- activeTab=id;
- ["studentHome","coursesTab","assignmentsTab","quizzesTab","attendanceTab","submissionsTab"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
- $("tabs").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
- if(id==="coursesTab")loadCourses();if(id==="assignmentsTab")loadAssignments();if(id==="quizzesTab")loadQuizzes();if(id==="attendanceTab")loadAttendance();if(id==="submissionsTab")loadSubmissions();
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:","http:"].includes(url.protocol)
+      ? url.href : "";
+  } catch {
+    return "";
+  }
 }
-async function enter(user){
- currentUser=user;const info=await getRole(user);role=info.role;
- $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
- $("welcome").textContent=`Welcome, ${info.name}`;$("roleTag").textContent=role==="teacher"?"Teacher":"Student";
- ["courseForm","assignmentForm","quizForm"].forEach(id=>$(id).classList.toggle("hidden",role!=="teacher"));
- $("attendanceStudent").classList.toggle("hidden",role!=="student");$("attendanceTeacher").classList.toggle("hidden",role!=="teacher");
- $("submissionsTab").classList.toggle("hidden",role!=="teacher");setupTabs();
+
+function dateKey() {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
 }
-$("registerBtn").onclick=async()=>{try{const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPass").value;if(!name||!email||password.length<6)throw Error("Enter your name, email and a password of at least 6 characters.");const cred=await createUserWithEmailAndPassword(auth,email,password);await setDoc(doc(db,"users",cred.user.uid),{name,email,createdAt:serverTimestamp()});say("Student account created.");}catch(e){say(e.message,true)}};
-async function login(){try{const c=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPass").value);await enter(c.user);}catch(e){say(e.message,true)}}
-$("studentLoginBtn").onclick=login;$("teacherLoginBtn").onclick=login;
-$("logoutBtn").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async user=>{if(user){try{await enter(user)}catch(e){say(e.message,true)}}else{$("dashboard").classList.add("hidden");$("auth").classList.remove("hidden");currentUser=null;role=null}});
-async function loadCourses(){try{const snap=await getDocs(collection(db,"courses"));$("coursesList").innerHTML=snap.empty?"<p>No courses have been added yet.</p>":snap.docs.map(d=>{const x=d.data();return `<div class="item"><h3>${esc(x.title)}</h3><p>${esc(x.description||"")}</p>${x.videoUrl?`<p><a target="_blank" rel="noopener" href="${esc(x.videoUrl)}">Open video lesson</a></p>`:""}${x.pdfUrl?`<p><a target="_blank" rel="noopener" href="${esc(x.pdfUrl)}">Open course resource</a></p>`:""}${role==="teacher"?`<button class="danger" data-delete-course="${d.id}">Delete</button>`:""}</div>`}).join("");document.querySelectorAll("[data-delete-course]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"courses",b.dataset.deleteCourse));loadCourses()})}catch(e){say(e.message,true)}}
-$("addCourseBtn").onclick=async()=>{try{const title=$("courseTitle").value.trim();if(!title)throw Error("Enter a course title.");await addDoc(collection(db,"courses"),{title,description:$("courseDescription").value,videoUrl:$("courseVideo").value,pdfUrl:$("coursePdf").value,createdAt:serverTimestamp()});["courseTitle","courseDescription","courseVideo","coursePdf"].forEach(x=>$(x).value="");loadCourses();say("Course added.");}catch(e){say(e.message,true)}};
-async function loadAssignments(){try{const snap=await getDocs(collection(db,"assignments"));$("assignmentsList").innerHTML=snap.empty?"<p>No assignments yet.</p>":snap.docs.map(d=>{let x=d.data();return `<div class="item"><h3>${esc(x.title)}</h3><p>${esc(x.description||"")}</p>${role==="student"?`<textarea id="answer-${d.id}" placeholder="Write your answer"></textarea><button data-submit="${d.id}">Submit answer</button>`:`<button class="danger" data-del-assignment="${d.id}">Delete</button>`}</div>`}).join("");document.querySelectorAll("[data-submit]").forEach(b=>b.onclick=async()=>{const answer=$(`answer-${b.dataset.submit}`).value.trim();if(!answer)return say("Write your answer first.",true);await addDoc(collection(db,"submissions"),{assignmentId:b.dataset.submit,uid:currentUser.uid,email:currentUser.email,answer,createdAt:serverTimestamp()});say("Assignment submitted.");});document.querySelectorAll("[data-del-assignment]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"assignments",b.dataset.delAssignment));loadAssignments()})}catch(e){say(e.message,true)}}
-$("addAssignmentBtn").onclick=async()=>{try{const title=$("assignmentTitle").value.trim();if(!title)throw Error("Enter an assignment title.");await addDoc(collection(db,"assignments"),{title,description:$("assignmentDescription").value,createdAt:serverTimestamp()});$("assignmentTitle").value=$("assignmentDescription").value="";loadAssignments();say("Assignment created.");}catch(e){say(e.message,true)}};
-async function loadQuizzes(){try{const snap=await getDocs(collection(db,"quizzes"));$("quizzesList").innerHTML=snap.empty?"<p>No quizzes yet.</p>":snap.docs.map(d=>{let x=d.data();return `<div class="item"><h3>${esc(x.title)}</h3><p>${esc(x.question)}</p>${role==="student"?`<input id="quiz-${d.id}" placeholder="Your answer"><button data-quiz="${d.id}" data-correct="${encodeURIComponent(x.answer||"")}">Submit answer</button>`:`<button class="danger" data-del-quiz="${d.id}">Delete</button>`}</div>`}).join("");document.querySelectorAll("[data-quiz]").forEach(b=>b.onclick=async()=>{const answer=$(`quiz-${b.dataset.quiz}`).value.trim();if(!answer)return say("Enter an answer.",true);const correct=decodeURIComponent(b.dataset.correct);const score=answer.toLowerCase()===correct.toLowerCase()?1:0;await addDoc(collection(db,"results"),{quizId:b.dataset.quiz,title:"Quiz",uid:currentUser.uid,email:currentUser.email,score,total:1,createdAt:serverTimestamp()});say(`Answer submitted. Simple practice score: ${score}/1`);});document.querySelectorAll("[data-del-quiz]").forEach(b=>b.onclick=async()=>{await deleteDoc(doc(db,"quizzes",b.dataset.delQuiz));loadQuizzes()})}catch(e){say(e.message,true)}}
-$("addQuizBtn").onclick=async()=>{try{const title=$("quizTitle").value.trim(),question=$("quizQuestion").value.trim(),answer=$("quizAnswer").value.trim();if(!title||!question||!answer)throw Error("Complete all quiz fields.");await addDoc(collection(db,"quizzes"),{title,question,answer,createdAt:serverTimestamp()});$("quizTitle").value=$("quizQuestion").value=$("quizAnswer").value="";loadQuizzes();say("Quiz created.");}catch(e){say(e.message,true)}};
-$("markAttendanceBtn").onclick=async()=>{try{const q=query(collection(db,"attendance"),where("uid","==",currentUser.uid),where("date","==",dateKey()));const s=await getDocs(q);if(!s.empty)return say("Attendance is already marked for today.");await addDoc(collection(db,"attendance"),{uid:currentUser.uid,email:currentUser.email,date:dateKey(),status:"Present",createdAt:serverTimestamp()});say("Attendance marked.");loadAttendance()}catch(e){say(e.message,true)}};
-async function loadAttendance(){try{if(role==="student"){const s=await getDocs(query(collection(db,"attendance"),where("uid","==",currentUser.uid)));$("myAttendance").innerHTML=s.empty?"<p>No attendance records yet.</p>":s.docs.map(d=>`<div class="item">${esc(d.data().date)} — ${esc(d.data().status)}</div>`).join("");}else{const s=await getDocs(collection(db,"attendance"));$("attendanceList").innerHTML=s.empty?"<p>No attendance records yet.</p>":s.docs.map(d=>{let x=d.data();return `<div class="item">${esc(x.email)} — ${esc(x.date)} — ${esc(x.status)}</div>`}).join("")}}catch(e){say(e.message,true)}}
-async function loadSubmissions(){try{const [a,r]=await Promise.all([getDocs(collection(db,"submissions")),getDocs(collection(db,"results"))]);$("submissionsList").innerHTML="<h3>Assignment submissions</h3>"+(a.empty?"<p>None yet.</p>":a.docs.map(d=>{let x=d.data();return `<div class="item">${esc(x.email)}<p>${esc(x.answer)}</p></div>`}).join(""));$("resultsList").innerHTML="<h3>Quiz results</h3>"+(r.empty?"<p>None yet.</p>":r.docs.map(d=>{let x=d.data();return `<div class="item">${esc(x.email)} — ${esc(x.score)}/${esc(x.total)}</div>`}).join(""));}catch(e){say(e.message,true)}}
+
+function handle(fn) {
+  return async (...args) => {
+    try {
+      await fn(...args);
+    } catch(e) {
+      say(e.message,true);
+    }
+  };
+}
+
+async function getRole(user) {
+  const t = await getDoc(doc(db,"teachers",user.uid));
+
+  if(t.exists() && t.data().active === true) {
+    return {
+      role:"teacher",
+      name:t.data().name || "Teacher"
+    };
+  }
+
+  const u = await getDoc(doc(db,"users",user.uid));
+
+  return {
+    role:"student",
+    name:u.exists() ? u.data().name || "Student" : "Student"
+  };
+}
+
+function setupTabs() {
+  const tabs = role === "teacher" ? [
+    ["coursesTab","Courses"],
+    ["assignmentsTab","Assignments"],
+    ["quizzesTab","Quizzes"],
+    ["attendanceTab","Attendance"],
+    ["submissionsTab","Submissions & Results"]
+  ] : [
+    ["studentHome","Home"],
+    ["coursesTab","Courses"],
+    ["assignmentsTab","Assignments"],
+    ["quizzesTab","Quizzes"],
+    ["attendanceTab","Attendance"]
+  ];
+
+  $("tabs").innerHTML = tabs.map(([id,label]) =>
+    `<button data-tab="${id}">${label}</button>`
+  ).join("");
+
+  $("tabs").querySelectorAll("button").forEach(b =>
+    b.onclick = () => showTab(b.dataset.tab)
+  );
+
+  showTab(tabs[0][0]);
+}
+
+function showTab(id) {
+  [
+    "studentHome","coursesTab","assignmentsTab",
+    "quizzesTab","attendanceTab","submissionsTab"
+  ].forEach(x => $(x).classList.toggle("hidden",x!==id));
+
+  $("tabs").querySelectorAll("button").forEach(b =>
+    b.classList.toggle("active",b.dataset.tab===id)
+  );
+
+  if(id==="coursesTab") loadCourses();
+  if(id==="assignmentsTab") loadAssignments();
+  if(id==="quizzesTab") loadQuizzes();
+  if(id==="attendanceTab") loadAttendance();
+  if(id==="submissionsTab") loadSubmissions();
+}
+
+async function enter(user) {
+  currentUser = user;
+  const info = await getRole(user);
+  role = info.role;
+
+  $("publicHome").classList.add("hidden");
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("portalLink").textContent = "Dashboard";
+
+  $("welcome").textContent = `Welcome, ${info.name}`;
+  $("roleTag").textContent =
+    role==="teacher" ? "Teacher Dashboard" : "Student Dashboard";
+
+  ["courseForm","assignmentForm","quizForm"].forEach(id =>
+    $(id).classList.toggle("hidden",role!=="teacher")
+  );
+
+  $("attendanceStudent").classList.toggle("hidden",role!=="student");
+  $("attendanceTeacher").classList.toggle("hidden",role!=="teacher");
+
+  setupTabs();
+}
+
+let registering = false;
+
+$("registerBtn").onclick = handle(async () => {
+  const name = $("regName").value.trim();
+  const email = $("regEmail").value.trim();
+  const password = $("regPass").value;
+
+  if(!name || !email || password.length<6)
+    throw Error("Enter your name, email and password of at least 6 characters.");
+
+  registering = true;
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth,email,password);
+
+    await setDoc(doc(db,"users",cred.user.uid),{
+      name,email,createdAt:serverTimestamp()
+    });
+
+    await enter(cred.user);
+    $("regPass").value = "";
+    say("Student account created successfully.");
+  } finally {
+    registering = false;
+  }
+});
+
+function login(expectedRole) {
+  return handle(async () => {
+    const c = await signInWithEmailAndPassword(
+      auth,
+      $("loginEmail").value.trim(),
+      $("loginPass").value
+    );
+
+    const info = await getRole(c.user);
+
+    if(info.role !== expectedRole) {
+      await signOut(auth);
+      throw Error("Please use the correct login button for your account.");
+    }
+
+    $("loginPass").value = "";
+    await enter(c.user);
+    say("Login successful.");
+  });
+}
+
+$("studentLoginBtn").onclick = login("student");
+$("teacherLoginBtn").onclick = login("teacher");
+
+$("logoutBtn").onclick = handle(async () => {
+  await signOut(auth);
+  say("Logged out successfully.");
+});
+
+onAuthStateChanged(auth,async user => {
+  if(user) {
+    if(registering) return;
+    try {
+      await enter(user);
+    } catch(e) {
+      say(e.message,true);
+    }
+  } else {
+    $("dashboard").classList.add("hidden");
+    $("auth").classList.remove("hidden");
+    $("publicHome").classList.remove("hidden");
+    $("portalLink").textContent = "Login";
+    currentUser = null;
+    role = null;
+  }
+});
+
+const loadCourses = handle(async () => {
+  const snap = await getDocs(collection(db,"courses"));
+
+  $("coursesList").innerHTML = snap.empty
+    ? "<p>No course lessons have been added yet.</p>"
+    : snap.docs.map(d => {
+      const x = d.data();
+      const video = safeURL(x.videoUrl);
+      const pdf = safeURL(x.pdfUrl);
+
+      return `<div class="item">
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.description||"")}</p>
+        ${video?`<p><a target="_blank" rel="noopener noreferrer"
+          href="${esc(video)}">Watch Video Lesson</a></p>`:""}
+        ${pdf?`<p><a target="_blank" rel="noopener noreferrer"
+          href="${esc(pdf)}">Open Course Resource</a></p>`:""}
+        ${role==="teacher"?`<button class="danger"
+          data-delete-course="${esc(d.id)}">Delete</button>`:""}
+      </div>`;
+    }).join("");
+
+  document.querySelectorAll("[data-delete-course]").forEach(b =>
+    b.onclick = handle(async () => {
+      if(!confirm("Delete this course?")) return;
+      await deleteDoc(doc(db,"courses",b.dataset.deleteCourse));
+      loadCourses();
+    })
+  );
+});
+
+$("addCourseBtn").onclick = handle(async () => {
+  const title = $("courseTitle").value.trim();
+  if(!title) throw Error("Enter a course title.");
+
+  await addDoc(collection(db,"courses"),{
+    title,
+    description:$("courseDescription").value,
+    videoUrl:safeURL($("courseVideo").value),
+    pdfUrl:safeURL($("coursePdf").value),
+    createdAt:serverTimestamp()
+  });
+
+  ["courseTitle","courseDescription","courseVideo","coursePdf"]
+    .forEach(x=>$(x).value="");
+
+  loadCourses();
+  say("Course added successfully.");
+});
+
+const loadAssignments = handle(async () => {
+  const snap = await getDocs(collection(db,"assignments"));
+
+  $("assignmentsList").innerHTML = snap.empty
+    ? "<p>No assignments yet.</p>"
+    : snap.docs.map(d => {
+      const x = d.data();
+
+      return `<div class="item">
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.description||"")}</p>
+        ${role==="student"?
+          `<textarea id="answer-${esc(d.id)}"
+          placeholder="Write your answer"></textarea>
+          <button data-submit="${esc(d.id)}">Submit Answer</button>`:
+          `<button class="danger"
+          data-del-assignment="${esc(d.id)}">Delete</button>`}
+      </div>`;
+    }).join("");
+
+  document.querySelectorAll("[data-submit]").forEach(b =>
+    b.onclick = handle(async () => {
+      const answer = $(`answer-${b.dataset.submit}`).value.trim();
+
+      if(!answer) throw Error("Write your answer first.");
+
+      await addDoc(collection(db,"submissions"),{
+        assignmentId:b.dataset.submit,
+        uid:currentUser.uid,
+        email:currentUser.email,
+        answer,
+        createdAt:serverTimestamp()
+      });
+
+      say("Assignment submitted successfully.");
+    })
+  );
+
+  document.querySelectorAll("[data-del-assignment]").forEach(b =>
+    b.onclick = handle(async () => {
+      if(!confirm("Delete this assignment?")) return;
+      await deleteDoc(doc(db,"assignments",b.dataset.delAssignment));
+      loadAssignments();
+    })
+  );
+});
+
+$("addAssignmentBtn").onclick = handle(async () => {
+  const title = $("assignmentTitle").value.trim();
+
+  if(!title) throw Error("Enter an assignment title.");
+
+  await addDoc(collection(db,"assignments"),{
+    title,
+    description:$("assignmentDescription").value,
+    createdAt:serverTimestamp()
+  });
+
+  $("assignmentTitle").value = "";
+  $("assignmentDescription").value = "";
+
+  loadAssignments();
+  say("Assignment created.");
+});
+
+const loadQuizzes = handle(async () => {
+  const snap = await getDocs(collection(db,"quizzes"));
+
+  $("quizzesList").innerHTML = snap.empty
+    ? "<p>No quizzes yet.</p>"
+    : snap.docs.map(d => {
+      const x = d.data();
+
+      return `<div class="item">
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.question)}</p>
+        ${role==="student"?
+          `<input id="quiz-${esc(d.id)}" placeholder="Your answer">
+          <button data-quiz="${esc(d.id)}">Submit Answer</button>`:
+          `<button class="danger"
+          data-del-quiz="${esc(d.id)}">Delete</button>`}
+      </div>`;
+    }).join("");
+
+  document.querySelectorAll("[data-quiz]").forEach(b =>
+    b.onclick = handle(async () => {
+      const answer = $(`quiz-${b.dataset.quiz}`).value.trim();
+
+      if(!answer) throw Error("Enter your answer.");
+
+      const quiz = await getDoc(doc(db,"quizzes",b.dataset.quiz));
+
+      if(!quiz.exists()) throw Error("Quiz no longer exists.");
+
+      const data = quiz.data();
+
+      const score = answer.toLowerCase() ===
+        String(data.answer||"").trim().toLowerCase() ? 1 : 0;
+
+      await addDoc(collection(db,"results"),{
+        quizId:b.dataset.quiz,
+        title:data.title||"Quiz",
+        uid:currentUser.uid,
+        email:currentUser.email,
+        score,
+        total:1,
+        createdAt:serverTimestamp()
+      });
+
+      say(`Practice quiz submitted. Score: ${score}/1`);
+    })
+  );
+
+  document.querySelectorAll("[data-del-quiz]").forEach(b =>
+    b.onclick = handle(async () => {
+      if(!confirm("Delete this quiz?")) return;
+      await deleteDoc(doc(db,"quizzes",b.dataset.delQuiz));
+      loadQuizzes();
+    })
+  );
+});
+
+$("addQuizBtn").onclick = handle(async () => {
+  const title = $("quizTitle").value.trim();
+  const question = $("quizQuestion").value.trim();
+  const answer = $("quizAnswer").value.trim();
+
+  if(!title || !question || !answer)
+    throw Error("Complete all quiz fields.");
+
+  await addDoc(collection(db,"quizzes"),{
+    title,question,answer,
+    createdAt:serverTimestamp()
+  });
+
+  ["quizTitle","quizQuestion","quizAnswer"]
+    .forEach(id=>$(id).value="");
+
+  loadQuizzes();
+  say("Quiz created.");
+});
+
+$("markAttendanceBtn").onclick = handle(async () => {
+  const q = query(
+    collection(db,"attendance"),
+    where("uid","==",currentUser.uid),
+    where("date","==",dateKey())
+  );
+
+  const s = await getDocs(q);
+
+  if(!s.empty)
+    return say("Attendance already marked for today.");
+
+  await addDoc(collection(db,"attendance"),{
+    uid:currentUser.uid,
+    email:currentUser.email,
+    date:dateKey(),
+    status:"Present",
+    createdAt:serverTimestamp()
+  });
+
+  say("Attendance marked successfully.");
+  loadAttendance();
+});
+
+const loadAttendance = handle(async () => {
+  if(role==="student") {
+    const s = await getDocs(query(
+      collection(db,"attendance"),
+      where("uid","==",currentUser.uid)
+    ));
+
+    $("myAttendance").innerHTML = s.empty
+      ? "<p>No attendance records yet.</p>"
+      : s.docs.map(d=>`
+        <div class="item">
+          ${esc(d.data().date)} — ${esc(d.data().status)}
+        </div>
+      `).join("");
+
+  } else {
+    const s = await getDocs(collection(db,"attendance"));
+
+    $("attendanceList").innerHTML = s.empty
+      ? "<p>No attendance records yet.</p>"
+      : s.docs.map(d=>{
+        const x=d.data();
+        return `<div class="item">
+          ${esc(x.email)} — ${esc(x.date)} — ${esc(x.status)}
+        </div>`;
+      }).join("");
+  }
+});
+
+const loadSubmissions = handle(async () => {
+  const [a,r] = await Promise.all([
+    getDocs(collection(db,"submissions")),
+    getDocs(collection(db,"results"))
+  ]);
+
+  $("submissionsList").innerHTML =
+    "<h3>Assignment Submissions</h3>" +
+    (a.empty ? "<p>None yet.</p>" : a.docs.map(d=>{
+      const x=d.data();
+      return `<div class="item">
+        ${esc(x.email)}
+        <p>${esc(x.answer)}</p>
+      </div>`;
+    }).join(""));
+
+  $("resultsList").innerHTML =
+    "<h3>Quiz Results</h3>" +
+    (r.empty ? "<p>None yet.</p>" : r.docs.map(d=>{
+      const x=d.data();
+      return `<div class="item">
+        ${esc(x.email)} — ${esc(x.title||"Quiz")}
+        — ${esc(x.score)}/${esc(x.total)}
+      </div>`;
+    }).join(""));
+});
+
 </script>
-</body></html>
+</body>
+</html>
