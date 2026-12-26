@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech AI Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#0f172a;color:white;padding:25px;text-align:center}
+nav{background:#1e40af;display:flex;flex-wrap:wrap;justify-content:center}
+nav button{background:transparent}
+button{background:#2563eb;color:white;border:0;padding:12px;margin:5px;border-radius:8px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#2563eb,#0891b2);color:white;text-align:center;padding:40px 15px}
+main{max-width:1000px;margin:auto;padding:20px}
+section{display:none}
+.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 4px 12px #0001;margin-bottom:15px}
+input,textarea,select{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+footer{background:#0f172a;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>TECH AI ACADEMY</h1>
+<p>Learn Today. Lead Tomorrow.</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('courses')">Courses</button>
+<button onclick="show('attendance')">Attendance</button>
+<button onclick="show('homework')">Assignments</button>
+<button onclick="show('quiz')">Quiz</button>
+<button onclick="show('admin')">Teacher Panel</button>
+</nav>
+
+<div class="hero">
+<h1>Welcome to Tech AI Academy</h1>
+<p>Your journey towards digital education starts here.</p>
+<button onclick="show('courses')">Start Learning</button>
+</div>
+
+<main>
+
+<section id="home" class="active">
+<h2>Student Dashboard</h2>
+<div class="grid">
+<div class="card">
+<h3>Computer Courses</h3>
+<p>Learn essential computer skills.</p>
+<button onclick="show('courses')">View Courses</button>
+</div>
+<div class="card">
+<h3>Daily Attendance</h3>
+<p>Mark your attendance every day.</p>
+<button onclick="show('attendance')">Mark Attendance</button>
+</div>
+<div class="card">
+<h3>Assignments</h3>
+<p>Complete your daily homework.</p>
+<button onclick="show('homework')">View Assignment</button>
+</div>
+</div>
+</section>
+
+<section id="courses">
+<h2>Our Courses</h2>
+<div id="courseList" class="grid"></div>
+<div id="lesson" class="card">Select a course to begin.</div>
+</section>
+
+<section id="attendance">
+<div class="card">
+<h2>Daily Attendance</h2>
+<p id="date"></p>
+<input id="student" placeholder="Enter demo student ID">
+<button onclick="markAttendance()">Mark Present</button>
+<p id="message"></p>
+</div>
+</section>
+
+<section id="homework">
+<div class="card">
+<h2>Daily Assignment</h2>
+<p>Question: Write five uses of a computer.</p>
+<textarea id="answer" rows="6" placeholder="Write your answer here"></textarea>
+<button onclick="saveAnswer()">Save Assignment</button>
+<p id="saved"></p>
+</div>
+</section>
+
+<section id="quiz">
+<div class="card">
+<h2>Online Computer Quiz</h2>
+<p>Which device is used for typing?</p>
+<select id="quizAnswer">
+<option>Monitor</option>
+<option>Keyboard</option>
+<option>Printer</option>
+</select>
+<button onclick="checkQuiz()">Submit Answer</button>
+<p id="result"></p>
+</div>
+</section>
+
+<section id="admin">
+<div class="card">
+<h2>Teacher Dashboard - Demo</h2>
+<h3>Attendance Records</h3>
+<button onclick="loadRecords()">View Attendance</button>
+<div id="records"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<h3>Tech AI Academy</h3>
+<p>Computer Education for Everyone</p>
+</footer>
+
+<script>
+
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+const courses=[
+['Computer Basics','A computer is an electronic device that processes data.'],
+['MS Word','Microsoft Word is used to create and edit documents.'],
+['MS Excel','Microsoft Excel is used for calculations and spreadsheets.'],
+['PowerPoint','PowerPoint is used to create presentations.'],
+['Artificial Intelligence','AI enables computers to perform tasks that normally require human intelligence.'],
+['Internet Basics','The internet connects computers worldwide.']
+];
+
+courses.forEach(c=>{
+let card=document.createElement('div');
+card.className='card';
+let heading=document.createElement('h3');
+heading.textContent=c[0];
+let button=document.createElement('button');
+button.textContent='Start Lesson';
+button.onclick=()=>{
+document.getElementById('lesson').textContent=c[1];
+};
+card.append(heading,button);
+document.getElementById('courseList').append(card);
+});
+
+function today(){
+return new Date().toLocaleDateString();
+}
+
+document.getElementById('date').textContent=today();
+
+function markAttendance(){
+let student=document.getElementById('student').value.trim();
+if(!student){
+alert('Please enter a demo student ID');
+return;
+}
+
+let records=JSON.parse(localStorage.getItem('attendance')||'[]');
+
+if(records.some(r=>r.student===student&&r.date===today())){
+document.getElementById('message').textContent='Attendance already marked today.';
+return;
+}
+
+records.push({student:student,date:today()});
+localStorage.setItem('attendance',JSON.stringify(records));
+document.getElementById('message').textContent='Attendance marked successfully!';
+}
+
+function loadRecords(){
+let records=JSON.parse(localStorage.getItem('attendance')||'[]');
+let box=document.getElementById('records');
+box.replaceChildren();
+records.forEach(r=>{
+let p=document.createElement('p');
+p.textContent=r.student+' - '+r.date+' - Present';
+box.append(p);
+});
+}
+
+function saveAnswer(){
+localStorage.setItem('assignment',document.getElementById('answer').value);
+document.getElementById('saved').textContent='Assignment saved on this device!';
+}
+
+function checkQuiz(){
+let answer=document.getElementById('quizAnswer').value;
+document.getElementById('result').textContent=answer==='Keyboard'?'Correct Answer!':'Try Again!';
+}
+
+</script>
+</body>
+</html>
